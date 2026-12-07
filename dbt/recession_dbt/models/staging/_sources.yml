@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: fred_raw
+    description: FRED data loaded from S3 by extract/load_s3_to_snowflake.py. Never modified by dbt.
+    database: RECESSION_SIGNALS
+    schema: RAW
+    tables:
+      - name: fred_observations
+        description: One row per series per observation date, exactly as the FRED API returned it.
+        columns:
+          - name: series_id
+            data_tests: [not_null]
+          - name: date
+            data_tests: [not_null]
+          - name: value
+            description: Text; "." means FRED has no value for that date.
+      - name: fred_series_metadata
+        description: One row per series from the FRED /series endpoint.
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
