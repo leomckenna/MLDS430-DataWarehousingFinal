@@ -41,15 +41,25 @@ fred_observations ──────────► stg_unrate        ┐
                               stg_sahmrealtime  ├────► int_indicators_monthly ┐
                               stg_usrec         ┘                             │
                               stg_icsa ──────────────► int_indicators_weekly  ├──► fct_recession_indicators_monthly
-                              stg_t10y3m        ┐                             │
-                              stg_bamlh0a0hym2  ┴────► int_indicators_daily   ┘
+                              stg_t10y3m        ┐                             │                  │
+                              stg_bamlh0a0hym2  ┴────► int_indicators_daily   ┘                  ▼
+                                                                              fct_recession_model_features
 fred_series_metadata ───────► stg_series_metadata ───────────────────────────────► dim_series
 ```
 
 - **Staging:** one model per series, built from the `stage_fred_series` macro. It turns FRED's `"."` (missing) into NULL, casts values to numbers, and drops empty rows.
 - **Intermediate:** joins the series that share a grain (daily, weekly, monthly).
-- **Marts:** `fct_recession_indicators_monthly` puts everything on a monthly grain. Daily and weekly series are rolled up as both a monthly average and a month-end value. `dim_series` holds each series' title and units.
+- **Marts:** `fct_recession_indicators_monthly` puts everything on a monthly grain. Daily and weekly series are rolled up as both a monthly average and a month-end value. `dim_series` holds each series' title and units. `fct_recession_model_features` adds the model target (below).
 - **Tests:** unique/not-null keys on every model, accepted values on the recession flag, and a custom test that the monthly fact has no missing months.
+
+## Recession model
+
+The dashboard's second section asks which indicators have moved ahead of past recessions.
+
+- **Target:** `recession_next_12m` = 1 if a recession starts within the next 12 months (built in dbt from `USREC`). Months already in a recession are left out, and the latest 12 months are what the model scores today.
+- **Model:** logistic regression on standardized indicators (`streamlit_app/recession_model.py`), with no class reweighting so its probability stays calibrated. The app shows that probability next to the historical base rate (the share of months that fell within 12 months before a recession). The coefficients are the importance chart: positive raises recession risk, negative lowers it.
+- **Check:** trained on pre-2015 data and scored on 2015 onward (a time split, no shuffling).
+- **Caveat:** only a few recessions fall in the window where every indicator exists, so this shows which signals lined up with past recessions. It is not a forecast.
 
 ## Setup
 
