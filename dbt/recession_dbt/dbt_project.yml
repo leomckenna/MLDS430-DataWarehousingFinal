@@ -1,0 +1,20 @@
+name: 'recession_dbt'
+version: '1.0.0'
+config-version: 2
+profile: 'recession_dbt'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+# All models land in RECESSION_SIGNALS.ANALYTICS (the target schema; no custom schemas)
+models:
+  recession_dbt:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

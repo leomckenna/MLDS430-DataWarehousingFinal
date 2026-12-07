@@ -1,0 +1,15 @@
+# Copy to ~/.dbt/profiles.yml (add this block if the file already exists),
+# or to dbt/recession_dbt/profiles.yml (git-ignored) and run dbt with --profiles-dir .
+recession_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: sncvnlr-ej07616
+      user: oleneckman
+      private_key_path: /Users/leomckenna/rsa_key.p8
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: RECESSION_SIGNALS
+      schema: ANALYTICS
+      threads: 4
