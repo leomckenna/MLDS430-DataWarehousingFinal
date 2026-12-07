@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_unrate
+    description: Civilian unemployment rate (%), monthly.
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: unemployment_rate
+        description: Percent of the labor force unemployed.
+  - name: stg_sahmrealtime
+    description: Sahm Rule indicator (percentage points), monthly, real-time vintage.
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: sahm_rule
+        description: 3-month average unemployment minus its prior 12-month low. 0.5+ has historically signalled a recession.
+  - name: stg_usrec
+    description: NBER recession flag, monthly.
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: recession_flag
+        description: 1 = the US was in recession that month, 0 = not.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+  - name: stg_icsa
+    description: Initial jobless claims, weekly (weeks end Saturday).
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: initial_claims
+        description: New unemployment insurance claims filed that week.
+  - name: stg_t10y3m
+    description: 10-year minus 3-month Treasury yield spread (percentage points), daily business days.
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: spread_10y_3m
+        description: Negative = an inverted yield curve.
+  - name: stg_bamlh0a0hym2
+    description: ICE BofA US high-yield option-adjusted spread (percentage points), daily business days.
+    columns:
+      - name: observation_date
+        data_tests: [unique, not_null]
+      - name: high_yield_spread
+        description: Extra yield investors demand on junk bonds; widens when credit stress rises.
+  - name: stg_series_metadata
+    description: One row per FRED series with its title, units and frequency.
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
