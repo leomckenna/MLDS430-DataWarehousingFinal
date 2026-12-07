@@ -39,3 +39,23 @@ models:
       - name: series_id
         description: FRED series id. Primary key.
         data_tests: [unique, not_null]
+  - name: fct_recession_model_features
+    description: >
+      Training and scoring table for the recession model. One row per month with one value per indicator
+      and the target recession_next_12m (does a recession start within the next 12 months).
+    columns:
+      - name: month_start
+        description: First day of the month. Primary key.
+        data_tests: [unique, not_null]
+      - name: recession_next_12m
+        description: >
+          1 if any of the next 12 months is an NBER recession month, 0 if not. NULL for months already in a
+          recession and for the latest 12 months, whose future isn't known yet.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: is_scoring_month
+        description: TRUE for recent months (not in recession, future unknown) that the model scores.
+
