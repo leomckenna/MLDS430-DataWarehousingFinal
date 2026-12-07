@@ -1,0 +1,15 @@
+# secrets
+.env
+*.p8
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+# dbt
+dbt/recession_dbt/target/
+dbt/recession_dbt/dbt_packages/
+dbt/recession_dbt/logs/
+dbt/recession_dbt/profiles.yml
+logs/
+.DS_Store

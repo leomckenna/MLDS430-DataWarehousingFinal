@@ -1,0 +1,12 @@
+# extract + load
+requests
+boto3
+snowflake-connector-python[pandas]
+python-dotenv
+# transform
+dbt-snowflake
+# app
+streamlit
+pandas
+plotly
+scikit-learn
