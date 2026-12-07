@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_recession_indicators_monthly
+    description: >
+      One row per month with every indicator on a monthly grain and the NBER recession flag.
+      Daily and weekly series appear as both a monthly average and a month-end value.
+      Months before a series begins are NULL for that series.
+    columns:
+      - name: month_start
+        description: First day of the month. Primary key.
+        data_tests: [unique, not_null]
+      - name: recession_flag
+        description: 1 = NBER recession month (USREC).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: unemployment_rate
+        description: UNRATE, percent.
+      - name: sahm_rule
+        description: SAHMREALTIME, percentage points.
+      - name: spread_10y_3m_avg
+        description: T10Y3M monthly average, percentage points.
+      - name: spread_10y_3m_month_end
+        description: T10Y3M last value of the month.
+      - name: high_yield_spread_avg
+        description: BAMLH0A0HYM2 monthly average, percentage points.
+      - name: high_yield_spread_month_end
+        description: BAMLH0A0HYM2 last value of the month.
+      - name: initial_claims_avg
+        description: ICSA average weekly claims in the month.
+      - name: initial_claims_month_end
+        description: ICSA claims in the month's last week.
+  - name: dim_series
+    description: One row per FRED series used in the project.
+    columns:
+      - name: series_id
+        description: FRED series id. Primary key.
+        data_tests: [unique, not_null]
